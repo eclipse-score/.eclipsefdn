@@ -744,6 +744,9 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
       # Deviations from standard dependable element repository settings:
       allow_rebase_merge: true,
       allow_update_branch: true,
+      allow_auto_merge: true,
+      squash_merge_commit_title: "PR_TITLE",
+      squash_merge_commit_message: "PR_BODY",
       branch_protection_rules: [
         main_branch_protection_rule
       ],
