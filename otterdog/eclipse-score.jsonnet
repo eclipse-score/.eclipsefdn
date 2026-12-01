@@ -774,6 +774,12 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
               "refs/heads/main"
             ],
             required_pull_request+: default_review_rule,
+            required_status_checks+: {
+              status_checks+: [
+                # Job of .github/workflows/pr_description.yml
+                "Check PR title and description",
+              ],
+            },
             allows_force_pushes: false,
             requires_linear_history: true,
           },
