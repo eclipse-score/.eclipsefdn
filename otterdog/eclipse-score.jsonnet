@@ -951,17 +951,12 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
           allows_force_pushes: false,
           required_status_checks+: {
             status_checks+: [
-              "tooling_checks",
-              "integration_tests (python_basics)",
-              "integration_tests (starpls)",
-              "integration_tests (cr_checker)",
-              "rules_score_tests (rules_score)",
-              "rules_score_tests (seooc_example)",
-              "rules_score_tests (integrator_example)",
-              "rules_score_tests (some_other_library_example)",
-              "formatting-check",
-              # copyright-check calls an external reusable workflow, hence the "caller / callee" job name
-              "copyright-check / copyright-check",
+              "lint",
+              "format",
+              "tooling_tests",
+              "consumer_tests",
+              "rules_score_tests",
+              "docs",
             ],
           },
           required_merge_queue: orgs.newMergeQueue() {
