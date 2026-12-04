@@ -1296,6 +1296,16 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
       ],
       description: "Reusable GitHub Workflows for CI/CD automation",
       code_scanning_default_setup_enabled: true,
+
+      rulesets: [
+        # overwrite default ruleset and allow admins (eclipse-score-bot) to push
+        # verified consumer pin updates directly to main
+        orgs.newRepoRuleset('main') {
+          include_refs: ["~DEFAULT_BRANCH"],
+          required_pull_request+: default_review_rule,
+          bypass_actors: ["#OrganizationAdmin"],
+        },
+      ],
     },
 
     newInfrastructureTeamRepo('docs-as-code', pages = true, subcategory = "tooling") {
