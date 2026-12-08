@@ -1117,8 +1117,10 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
           required_status_checks+: {
             status_checks+: [
               "GCC15 / Build & Test",
+              "GCC15 (all experimental features) / Build & Test",
               "QCC - Build & Test",
               "Address & Undefined Behavior Sanitizer / Build & Test",
+              "Address & Undefined Behavior Sanitizer (all experimental features) / Build & Test",
               "Thread Sanitizer / Build & Test",
               "Linters / clang-tidy",
               "Linters / clippy",
