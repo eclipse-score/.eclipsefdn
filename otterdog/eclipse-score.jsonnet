@@ -1126,6 +1126,7 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
               "Linters / clippy",
               "Linters / ruff",
               "any:review-checklists",
+              "No merge commits",
             ],
           },
           required_merge_queue: orgs.newMergeQueue() {
