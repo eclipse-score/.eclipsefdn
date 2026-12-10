@@ -181,6 +181,7 @@ local qnx_enabled_repos = [
     "time",
     "toolchains_qnx",
     "toolchains_rust",
+    "tools",
     "qnx_sdp",
     "qnx_sdp_pkg",
 ];
@@ -987,7 +988,7 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
       description: "Home of score-tools, the new pypi based tools approach",
       code_scanning_default_setup_enabled: true,
 
-      environments+: [
+      environments+: qnx_environments + [
         orgs.newEnvironment('copilot'),
         pypi_infra_env,
       ],
