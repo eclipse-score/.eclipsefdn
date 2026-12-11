@@ -700,6 +700,7 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
           ],
           allowed_events: [
             "pull_request_target",
+            "pull_request",
             "merge_group",
             "workflow_call",
             "workflow_dispatch",
@@ -1013,6 +1014,7 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
           ],
           allowed_events: [
             "pull_request_target",
+            "pull_request",
             "push",
             "merge_group",
             "workflow_call",
