@@ -135,7 +135,7 @@ local newScoreRepo(name, pages = false, category = null, subcategory = null) =
   orgs.newRepo(name) {
     // These are disabled by default
     dependabot_security_updates_enabled: true,
-
+    private_vulnerability_reporting_enabled: true,
     // Default: Squash only.
     // More details: https://eclipse-score.github.io/score/main/contribute/general/git.html
     allow_rebase_merge: false,
@@ -262,7 +262,9 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     description: "",
     discussion_source_repository: "eclipse-score/score",
     has_discussions: true,
-
+    security_managers+: [
+      "security-team",
+    ],
     custom_properties+: [
       # This is used to categorize repositories for the auto-generated organization README file.
       # The subcategory is optional and can be used to further categorize repositories. For example, "infrastructure.bazel" or "modules.communication".
@@ -459,6 +461,13 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
         "PiotrKorkus",
         "AlexanderLanin",
       ],
+    },
+    orgs.newTeam('security-team') {
+      description: "Triages security alerts and vulnerability reports",
+       members+: [
+       "masc2023",
+       "pandaedo",
+       ]
     },
   ],
   variables+: [
