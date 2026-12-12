@@ -26,6 +26,15 @@ local main_branch_protection_rule = orgs.newBranchProtectionRule('main') {
   required_approving_review_count: 1,
 };
 
+# Default main ruleset, but org admins (and thus eclipse-score-bot) may push
+# directly. Used by repos where the bot pushes automated updates to main.
+local main_ruleset_with_bot_push = orgs.newRepoRuleset('main') {
+  include_refs: ["~DEFAULT_BRANCH"],
+  required_pull_request+: default_review_rule,
+  # Bypass_actors cannot be individuals, only role, team, or App
+  bypass_actors: ["#OrganizationAdmin"],
+};
+
 local block_tagging(tags, bypass) =
  orgs.newRepoRuleset('tags-protection') {
   target: "tag",
@@ -513,6 +522,8 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     newInfrastructureTeamRepo('.github', pages = true) {
       description: "Houses the organisation README",
       code_scanning_default_setup_enabled: true,
+
+      rulesets: [main_ruleset_with_bot_push],
     },
 
     newInfrastructureTeamRepo('bazel_registry', subcategory = "tooling") {
@@ -528,11 +539,7 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
         # block all tag creations, except for infrastructure maintainers group
         block_tagging(["*"], ["@eclipse-score/infrastructure-maintainers"]),
 
-        # overwrite default ruleset and allow admins (eclipse-score-bot) to push directly to main
-        orgs.newRepoRuleset('main') {
-          include_refs: ["~DEFAULT_BRANCH"],
-          required_pull_request+: default_review_rule,
-          bypass_actors: ["#OrganizationAdmin"],
+        main_ruleset_with_bot_push {
           requires_linear_history: true,
         },
       ],
@@ -992,6 +999,8 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
         orgs.newEnvironment('copilot'),
         pypi_infra_env,
       ],
+
+      rulesets: [main_ruleset_with_bot_push],
     },
 
     newInfrastructureTeamRepo('sbom-tool') {
@@ -1285,6 +1294,8 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
       ],
       description: "Reusable GitHub Actions for CI/CD automation",
       code_scanning_default_setup_enabled: true,
+
+      rulesets: [main_ruleset_with_bot_push],
     },
 
     newInfrastructureTeamRepo('cicd-workflows', subcategory = "automation") {
@@ -1300,6 +1311,8 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
       ],
       description: "Reusable GitHub Workflows for CI/CD automation",
       code_scanning_default_setup_enabled: true,
+
+      rulesets: [main_ruleset_with_bot_push],
     },
 
     newInfrastructureTeamRepo('docs-as-code', pages = true, subcategory = "tooling") {
