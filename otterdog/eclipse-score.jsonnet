@@ -987,6 +987,15 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
         orgs.newRepoActionsPolicy('pull_request_target') {
           include_workflows: [
             ".github/workflows/label_pr.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+        # QNX jobs: internal PRs on pull_request, fork and Dependabot PRs on
+        # pull_request_target, as in the QNX pattern of cicd-workflows.
+        orgs.newRepoActionsPolicy('codeql-downstream-qnx') {
+          include_workflows: [
             ".github/workflows/codeql-downstream-qnx.yml",
           ],
           allowed_events: [
