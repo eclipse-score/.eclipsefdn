@@ -992,8 +992,8 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
             "pull_request_target",
           ],
         },
-        # QNX jobs: internal PRs on pull_request, fork and Dependabot PRs on
-        # pull_request_target, as in the QNX pattern of cicd-workflows.
+        # QNX jobs use pull_request_target for fork and Dependabot PRs.
+        # A separate policy keeps label_pr.yml restricted to pull_request_target.
         orgs.newRepoActionsPolicy('codeql-downstream-qnx') {
           include_workflows: [
             ".github/workflows/codeql-downstream-qnx.yml",
