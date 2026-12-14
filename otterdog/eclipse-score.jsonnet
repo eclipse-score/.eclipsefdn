@@ -987,9 +987,12 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
         orgs.newRepoActionsPolicy('pull_request_target') {
           include_workflows: [
             ".github/workflows/label_pr.yml",
+            ".github/workflows/codeql-downstream-qnx.yml",
           ],
           allowed_events: [
             "pull_request_target",
+            "pull_request",
+            "workflow_dispatch",
           ],
         },
       ],
