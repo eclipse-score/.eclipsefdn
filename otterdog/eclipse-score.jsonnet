@@ -394,6 +394,14 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
         "LittleHuba"
       ],
     },
+    orgs.newTeam('codeowner-ecu-model') {
+      members+: [
+        "castler",
+        "hoe-jo",
+        "LittleHuba",
+        "melodyoncode"
+      ],
+    },
     orgs.newTeam('codeowner-rules-score') {
       members+: [
         "castler",
@@ -1202,7 +1210,7 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
           ],
           required_pull_request+: default_review_rule,
           bypass_actors+: [
-            "@eclipse-score/codeowner-lola:pull_request",
+            "@eclipse-score/codeowner-ecu-model:pull_request",
           ],
           allows_force_pushes: false,
           required_status_checks+: {
@@ -1222,7 +1230,7 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
             "*", # block all tag creations
           ],
           [
-            "@eclipse-score/codeowner-lola",
+            "@eclipse-score/codeowner-ecu-model",
           ],
         ),
       ],
