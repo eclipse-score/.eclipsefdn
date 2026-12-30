@@ -818,7 +818,7 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
       description: "Score project integration repository",
       code_scanning_default_setup_enabled: false,
 
-      # It runs its own advanced multi-repo CodeQL workflow; default setup must stay disabled
+      # It runs CodeQL per module in its CI pipeline (module_tests.yml); default setup must stay disabled
       # regardless of the active_languages list above.
 
       topics+: [
@@ -835,24 +835,21 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
       # Workflows triggered by pull_request_target (GitHub blocks that event in public
       # repos without an event policy). A policy restricts its targeted workflows to
       # allowed_events only, so all other triggers of these workflows must be listed too.
+      # Runs called by the CI pipeline (on_repo_change.yml) are not restricted by it.
       actions_policies: [
         orgs.newRepoActionsPolicy('pull_request_target') {
           include_workflows: [
             ".github/workflows/build_and_test_qnx.yml",
-            ".github/workflows/test_and_docs.yml",
             ".github/workflows/pr_description.yml",
           ],
           allowed_events: [
             "pull_request_target",
-            "push",
             "merge_group",
-            "release",
           ],
         },
       ],
-      branch_protection_rules: [
-        main_branch_protection_rule
-      ],
+      # Merge queue (instead of requires_strict_status_checks) keeps PR branches from
+      # needing a manual rebase after every merge to main.
       rulesets: [
           orgs.newRepoRuleset('main') {
             include_refs+: [
@@ -863,10 +860,18 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
               status_checks+: [
                 # Job of .github/workflows/pr_description.yml
                 "Check PR title and description",
+                # Aggregates all jobs of the CI pipeline (.github/workflows/on_repo_change.yml),
+                # QNX is mandatory in the merge queue
+                "Pipeline / CI status",
               ],
             },
             allows_force_pushes: false,
             requires_linear_history: true,
+            required_merge_queue: orgs.newMergeQueue() {
+              merge_method: "SQUASH",
+              # Pipeline runs take 60 to 80 minutes
+              status_check_timeout: 120,
+            },
           },
           orgs.newRepoRuleset('release') {
             include_refs+: [
