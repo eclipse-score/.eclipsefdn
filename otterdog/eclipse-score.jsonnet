@@ -1365,6 +1365,16 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
             "workflow_dispatch",
           ],
         },
+        # Runs the QNX tests of a fork PR after approval when the label test-qnx
+        # is added. A separate policy keeps it restricted to pull_request_target.
+        orgs.newRepoActionsPolicy('qnx-on-request') {
+          include_workflows: [
+            ".github/workflows/qnx-on-request.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
       ],
       description: "LLVM source-based code coverage pipeline for Eclipse S-CORE (Bazel module score_coverage)",
       code_scanning_default_setup_enabled: true,
